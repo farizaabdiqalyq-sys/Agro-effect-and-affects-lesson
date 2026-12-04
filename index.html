@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Academic Trainer: Agriculture — Effects & Affects</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for 3D Flip Cards & Smooth Transitions */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-active {
+            border-bottom: 3px solid #059669;
+            color: #064e3b;
+            background-color: #ecfdf5;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Progress Dashboard -->
+    <header class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-500/20 border border-emerald-400/30 p-2.5 rounded-xl text-emerald-300">
+                        <i data-lucide="sprout" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">IELTS Academic</span>
+                            <span class="text-xs text-slate-400">Reading • Speaking • Writing</span>
+                        </div>
+                        <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mt-0.5">
+                            Agriculture: Effects & Affects
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Score & Progress Bar -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-4">
+                    <div class="flex-1 min-w-[140px] sm:min-w-[180px]">
+                        <div class="flex justify-between text-xs font-medium mb-1.5">
+                            <span class="text-emerald-200">Overall Score</span>
+                            <span id="global-score-text" class="font-bold text-white">0 / 36 pts (0%)</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                            <div id="global-progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="resetAllProgress()" title="Reset All Exercises" class="p-2 rounded-lg bg-white/10 hover:bg-rose-500/20 hover:text-rose-200 text-slate-300 transition-colors text-xs flex items-center gap-1">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Reset All</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white text-slate-600 border-b border-slate-200 shadow-sm overflow-x-auto">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex space-x-1 sm:space-x-2">
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn tab-active flex items-center gap-2 px-4 py-3.5 text-sm font-semibold whitespace-nowrap transition-all rounded-t-lg">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>1. Vocabulary & Cards</span>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">21</span>
+                </button>
+                <button onclick="switchTab('stage1')" id="tab-stage1" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-semibold whitespace-nowrap hover:bg-slate-50 transition-all rounded-t-lg">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>2. Stage 1: Controlled</span>
+                    <span id="badge-stage1" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0/21</span>
+                </button>
+                <button onclick="switchTab('stage2')" id="tab-stage2" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-semibold whitespace-nowrap hover:bg-slate-50 transition-all rounded-t-lg">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                    <span>3. Stage 2: Semi-Controlled</span>
+                    <span id="badge-stage2" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0/15</span>
+                </button>
+                <button onclick="switchTab('stage3')" id="tab-stage3" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-semibold whitespace-nowrap hover:bg-slate-50 transition-all rounded-t-lg">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                    <span>4. Stage 3: IELTS Speaking & Writing</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ==================== TAB 1: VOCABULARY & FLASHCARDS ==================== -->
+        <section id="section-vocab" class="tab-section animate-fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Target Vocabulary & IELTS Paraphrases</h2>
+                    <p class="text-sm text-slate-500 mt-1">Click any card to flip between contextual definition and IELTS Reading synonyms, or switch to glossary table view.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Search Input -->
+                    <div class="relative flex-grow sm:flex-grow-0">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="vocab-search" oninput="filterVocab()" placeholder="Search word or synonym..." class="pl-9 pr-4 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 w-full sm:w-60">
+                    </div>
+                    <!-- View Mode Toggle -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                        <button onclick="setVocabView('cards')" id="btn-view-cards" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-800 shadow-sm flex items-center gap-1.5 transition">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Flashcards
+                        </button>
+                        <button onclick="setVocabView('table')" id="btn-view-table" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+                            <i data-lucide="table" class="w-3.5 h-3.5"></i> Glossary Table
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcards Grid -->
+            <div id="vocab-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Glossary Table -->
+            <div id="vocab-table-container" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-5 font-semibold">#</th>
+                                <th class="py-3.5 px-5 font-semibold">Word / Phrase from Text</th>
+                                <th class="py-3.5 px-5 font-semibold">Contextual Meaning</th>
+                                <th class="py-3.5 px-5 font-semibold">IELTS Reading Paraphrases / Synonyms</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocab-table-body" class="divide-y divide-slate-200 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: STAGE 1 - CONTROLLED PRACTICE ==================== -->
+        <section id="section-stage1" class="tab-section hidden animate-fade-in space-y-8">
+            
+            <!-- Task 1.1: Matching Synonyms -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Task 1.1 • Paraphrase Recognition</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5">Matching Synonyms for IELTS Reading</h3>
+                        <p class="text-sm text-slate-500 mt-1">Match the words from the text (1–8) with their academic synonyms (A–H).</p>
+                    </div>
+                    <span id="score-1-1" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 8</span>
+                </div>
+
+                <!-- Reference Definitions Box -->
+                <div class="mt-5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm">
+                    <div><span class="font-bold text-emerald-900">A.</span> Pollute or make impure</div>
+                    <div><span class="font-bold text-emerald-900">E.</span> Afterwards; as a result</div>
+                    <div><span class="font-bold text-emerald-900">B.</span> Inevitable; impossible to avoid</div>
+                    <div><span class="font-bold text-emerald-900">F.</span> Make a bad situation worse</div>
+                    <div><span class="font-bold text-emerald-900">C.</span> Motivation or financial encouragement</div>
+                    <div><span class="font-bold text-emerald-900">G.</span> Deadly; causing death</div>
+                    <div><span class="font-bold text-emerald-900">D.</span> Abolish or cancel a policy</div>
+                    <div><span class="font-bold text-emerald-900">H.</span> Become smaller or less productive</div>
+                </div>
+
+                <!-- Matching Rows -->
+                <div id="task-1-1-list" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask1_1()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answers
+                    </button>
+                    <button onclick="showAnswers1_1()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Show Answers
+                    </button>
+                    <button onclick="resetTask1_1()" class="px-4 py-2.5 text-slate-500 hover:text-slate-800 text-sm font-medium rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task 1.2: Contextual Gap-Fill -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Task 1.2 • Context & Grammar</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5">Contextual Gap-Fill</h3>
+                        <p class="text-sm text-slate-500 mt-1">Complete the sentences using words from the box. <strong>Change the word form if necessary.</strong></p>
+                    </div>
+                    <span id="score-1-2" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 7</span>
+                </div>
+
+                <!-- Word Bank -->
+                <div class="mt-5 p-4 bg-slate-900 text-white rounded-xl flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 mr-2">Word Bank:</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">yield</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">subsidise</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">fallow</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">exploitation</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">compound</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">monoculture</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-lg text-sm font-medium">sustainable</span>
+                </div>
+
+                <!-- Sentences -->
+                <div id="task-1-2-list" class="mt-6 space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask1_2()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answers
+                    </button>
+                    <button onclick="showAnswers1_2()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Show Answers
+                    </button>
+                    <button onclick="resetTask1_2()" class="px-4 py-2.5 text-slate-500 hover:text-slate-800 text-sm font-medium rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task 1.3: Word Formation -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Task 1.3 • Morphology</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5">Word Formation</h3>
+                        <p class="text-sm text-slate-500 mt-1">Use the correct grammatical form of the word in brackets to complete each sentence.</p>
+                    </div>
+                    <span id="score-1-3" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 6</span>
+                </div>
+
+                <div id="task-1-3-list" class="mt-6 space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask1_3()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answers
+                    </button>
+                    <button onclick="showAnswers1_3()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Show Answers
+                    </button>
+                    <button onclick="resetTask1_3()" class="px-4 py-2.5 text-slate-500 hover:text-slate-800 text-sm font-medium rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: STAGE 2 - SEMI-CONTROLLED PRACTICE ==================== -->
+        <section id="section-stage2" class="tab-section hidden animate-fade-in space-y-8">
+            
+            <!-- Task 2.1: Academic Paraphrasing -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Task 2.1 • Lexical Transformation</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5">Academic Paraphrasing</h3>
+                        <p class="text-sm text-slate-500 mt-1">Complete the rewritten sentences by replacing the <strong>bold phrases</strong> with target vocabulary (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">two-fold, brought under the plough, enlightened, aggravate, crop residues</code>).</p>
+                    </div>
+                    <span id="score-2-1" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 5</span>
+                </div>
+
+                <div id="task-2-1-list" class="mt-6 space-y-5">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask2_1()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answers
+                    </button>
+                    <button onclick="showAnswers2_1()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Show Model Answers
+                    </button>
+                    <button onclick="resetTask2_1()" class="px-4 py-2.5 text-slate-500 hover:text-slate-800 text-sm font-medium rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task 2.2: Collocation Builder -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Task 2.2 • Natural Collocations</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5">Collocation Builder & Sentence Completion</h3>
+                        <p class="text-sm text-slate-500 mt-1">Match the sentence beginnings (1–5) with their logical endings (A–E).</p>
+                    </div>
+                    <span id="score-2-2" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 5</span>
+                </div>
+
+                <!-- Endings Bank -->
+                <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+                    <div><span class="font-bold text-slate-900">A.</span> ...to prevent soil erosion and restore fertility naturally.</div>
+                    <div><span class="font-bold text-slate-900">B.</span> ...unless they are heavily subsidised by the state.</div>
+                    <div><span class="font-bold text-slate-900">C.</span> ...to convert natural habitats into commercial farmland.</div>
+                    <div><span class="font-bold text-slate-900">D.</span> ...the vested interests of powerful agricultural corporations.</div>
+                    <div><span class="font-bold text-slate-900">E.</span> ...they have to buy increasingly lethal poisons every year as pests become resistant.</div>
+                </div>
+
+                <div id="task-2-2-list" class="mt-6 space-y-3.5">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask2_2()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answers
+                    </button>
+                    <button onclick="showAnswers2_2()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Show Answers
+                    </button>
+                    <button onclick="resetTask2_2()" class="px-4 py-2.5 text-slate-500 hover:text-slate-800 text-sm font-medium rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task 2.3: Error Correction -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Task 2.3 • Semantic & Lexical Precision</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5">Error Correction</h3>
+                        <p class="text-sm text-slate-500 mt-1">Each sentence contains one <span class="text-rose-600 font-semibold underline decoration-wavy">highlighted incorrect word</span>. Type the accurate replacement word based on the hint.</p>
+                    </div>
+                    <span id="score-2-3" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 5</span>
+                </div>
+
+                <div id="task-2-3-list" class="mt-6 space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask2_3()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answers
+                    </button>
+                    <button onclick="showAnswers2_3()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Show Answers
+                    </button>
+                    <button onclick="resetTask2_3()" class="px-4 py-2.5 text-slate-500 hover:text-slate-800 text-sm font-medium rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: STAGE 3 - FREER PRACTICE (IELTS FORMAT) ==================== -->
+        <section id="section-stage3" class="tab-section hidden animate-fade-in space-y-8">
+            
+            <!-- Speaking Part 3 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">IELTS Speaking Part 3 • Abstract Discussion</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mt-0.5">Extended Speaking Practice</h3>
+                        <p class="text-sm text-slate-500 mt-1">Aim for 4–6 sentences per answer (~45–60 seconds). Draft notes or full responses below — target words automatically light up green as you use them!</p>
+                    </div>
+
+                    <!-- Interactive Speaking Timer -->
+                    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl flex items-center gap-3 self-start">
+                        <div class="text-center">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400">Part 3 Timer</div>
+                            <div id="speaking-timer-display" class="font-mono text-xl font-bold text-emerald-400">01:00</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="toggleSpeakingTimer()" id="btn-timer-toggle" class="p-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-white transition" title="Start/Pause Timer">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="resetSpeakingTimer()" class="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-slate-300 transition" title="Reset Timer">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="speaking-questions-list" class="mt-6 space-y-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Mini Writing: IELTS Writing Task 2 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="pb-5 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">IELTS Writing Task 2 • Body Paragraph Workshop</span>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mt-0.5">Main Body Paragraph Practice (110–140 words)</h3>
+                </div>
+
+                <!-- Essay Prompt Box -->
+                <div class="mt-5 bg-slate-900 text-white rounded-xl p-5 border-l-4 border-emerald-400">
+                    <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Essay Prompt</p>
+                    <p class="text-base sm:text-lg font-medium leading-relaxed">
+                        "Some people believe that government subsidies for agriculture do more harm than good to the environment. To what extent do you agree or disagree?"
+                    </p>
+                </div>
+
+                <!-- Checklist & Live Vocabulary Tracker -->
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- Structure Guide -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm">
+                        <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i>
+                            Paragraph Structure
+                        </h4>
+                        <ul class="space-y-2 text-slate-600 text-xs leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-emerald-700">1. Topic Sentence:</span> State your main argument clearly.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-emerald-700">2. Explanation:</span> Show cause-and-effect (how financial aid alters farming & nature).
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-emerald-700">3. Concrete Example:</span> Mention pesticide overuse, monoculture, or abandoning fallow periods.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Live Target Vocabulary Tracker -->
+                    <div class="lg:col-span-2 bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-emerald-950 text-sm flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                                    Target Vocabulary Tracker (Goal: 5–6+ words)
+                                </h4>
+                                <span id="writing-vocab-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900">0 / 8 used</span>
+                            </div>
+                            <p class="text-xs text-emerald-800/80 mb-3">Words automatically highlight in green as you type them (including inflected forms like <em>subsidising, yields, contaminated</em>):</p>
+                            <div id="writing-vocab-badges" class="flex flex-wrap gap-2">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Writing Textarea & Live Word Count -->
+                <div class="mt-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="writing-textarea" class="text-sm font-semibold text-slate-700">Your Main Body Paragraph:</label>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-500">Target: 110–140 words</span>
+                            <span id="writing-word-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700 transition-colors">
+                                0 words
+                            </span>
+                        </div>
+                    </div>
+                    <textarea id="writing-textarea" rows="7" oninput="analyzeWriting()" placeholder="Start writing your body paragraph here... (e.g., While agricultural subsidies are often intended to ensure food security, they frequently incentivise environmentally destructive farming practices...)" class="w-full p-4 text-sm sm:text-base leading-relaxed border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white shadow-inner"></textarea>
+                    
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        <div id="writing-feedback-banner" class="text-xs text-slate-500 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
+                            <span>Write between 110 and 140 words and include at least 5 target words.</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleSampleEssay()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                <i data-lucide="book-open-check" class="w-4 h-4"></i> View Band 8.5 Model Paragraph
+                            </button>
+                            <button onclick="clearWriting()" class="px-3 py-2 text-slate-500 hover:text-rose-600 text-xs font-medium rounded-xl transition">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sample Model Paragraph (Hidden by default) -->
+                    <div id="sample-essay-box" class="hidden mt-4 p-5 bg-slate-50 border border-slate-200 rounded-xl animate-fade-in">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Band 8.5 Model Body Paragraph (126 words)</span>
+                            <span class="text-xs text-slate-500">Uses 7 target words</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            While financial aid is often introduced to keep food affordable, heavily <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">subsidising</strong> intensive agriculture frequently <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">exacerbates</strong> environmental degradation. When governments guarantee high prices for specific crops, farmers are motivated to maximise short-term <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">yields</strong> through the relentless <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">exploitation</strong> of soil and water resources. Instead of leaving fields <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">fallow</strong> to recover their natural fertility, producers apply excessive chemical fertilisers and pesticides, which subsequently <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">contaminate</strong> nearby rivers and groundwater. In New Zealand, for instance, decades of state support encouraged overgrazing on fragile hillsides until the government decided to <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">scrap</strong> farm subsidies altogether, prompting a rapid shift toward more <strong class="text-emerald-700 bg-emerald-50 px-1 rounded">sustainable</strong> land management.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div>IELTS Academic Vocabulary & Skills Builder • Topic: <strong>Agriculture: Effects and Affects</strong></div>
+            <div>Designed for interactive self-study & classroom practice</div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==================== DATA DEFINITIONS ====================
+        const vocabularyData = [
+            { word: "inescapable", meaning: "impossible to avoid or ignore", synonyms: "unavoidable, inevitable" },
+            { word: "subsidise (subsidies)", meaning: "to support financially (usually by a government)", synonyms: "fund, financially support, grant" },
+            { word: "exploitation", meaning: "the overuse or unfair use of resources for profit", synonyms: "overuse, depletion, extraction" },
+            { word: "scrap (scrapping)", meaning: "to abolish, cancel, or get rid of a policy", synonyms: "abolish, eliminate, do away with" },
+            { word: "two-fold", meaning: "having two parts or benefits", synonyms: "double, dual" },
+            { word: "vested interest", meaning: "a personal or financial reason for wanting something to happen", synonyms: "personal stake, self-interest, lobby" },
+            { word: "cultivation / brought under the plough", meaning: "preparing and using land for growing crops", synonyms: "farming, tilling, agricultural use" },
+            { word: "yield(s)", meaning: "the total amount of crops produced", synonyms: "harvest, crop output, productivity" },
+            { word: "contaminate", meaning: "to make impure or poisonous (e.g., water or soil)", synonyms: "pollute, poison, taint" },
+            { word: "fallow (periods)", meaning: "farmland left unplanted to restore its fertility", synonyms: "uncultivated, resting, idle land" },
+            { word: "exacerbate / aggravate", meaning: "to make a problem or bad situation worse", synonyms: "worsen, intensify, compound" },
+            { word: "monoculture", meaning: "the cultivation of a single crop in a given area", synonyms: "single-crop farming" },
+            { word: "diminish / vanish", meaning: "to become smaller or weaker / to disappear completely", synonyms: "decline, decrease, disappear" },
+            { word: "subsequently", meaning: "after a particular thing has happened", synonyms: "afterwards, later, consequently" },
+            { word: "compound", meaning: "to make something worse by adding to it", synonyms: "worsen, complicate, add to" },
+            { word: "diversify", meaning: "to become more varied; to produce different types of crops", synonyms: "vary, branch out, broaden" },
+            { word: "enlightened", meaning: "having a rational, modern, and well-informed outlook", synonyms: "progressive, informed, forward-thinking" },
+            { word: "incentive", meaning: "something that motivates or encourages someone to do something", synonyms: "motivation, encouragement, inducement" },
+            { word: "crop residues", meaning: "plant materials left in a field after harvesting", synonyms: "agricultural waste, plant remains" },
+            { word: "lethal", meaning: "sufficient to cause death", synonyms: "fatal, deadly, toxic" },
+            { word: "sustainable", meaning: "able to continue over a long period without damaging the environment", synonyms: "viable, eco-friendly, long-term" }
+        ];
+
+        const task1_1Data = [
+            { id: 1, word: "Scrap", section: "Section A", answer: "D" },
+            { id: 2, word: "Exacerbate", section: "Section C", answer: "F" },
+            { id: 3, word: "Diminish", section: "Section C", answer: "H" },
+            { id: 4, word: "Inescapable", section: "Section A", answer: "B" },
+            { id: 5, word: "Contaminate", section: "Section C", answer: "A" },
+            { id: 6, word: "Incentive", section: "Section D", answer: "C" },
+            { id: 7, word: "Lethal", section: "Section E", answer: "G" },
+            { id: 8, word: "Subsequently", section: "Section C", answer: "E" }
+        ];
+
+        const task1_2Data = [
+            { id: 1, before: "Continuous", after: "of natural resources without allowing ecosystems to recover leads to irreversible environmental damage.", answers: ["exploitation"] },
+            { id: 2, before: "Farmers often leave fields", after: "for a season so the soil can naturally regain its lost nutrients.", answers: ["fallow"] },
+            { id: 3, before: "Heavy reliance on", after: "makes crops extremely vulnerable to new diseases and pests.", answers: ["monoculture", "monocultures"] },
+            { id: 4, before: "Many environmentalists argue that governments should stop", after: "fossil fuels and invest in renewable energy instead.", answers: ["subsidising", "subsidizing"] },
+            { id: 5, before: "Modern irrigation techniques have significantly increased annual crop", after: "in arid regions.", answers: ["yields", "yield"] },
+            { id: 6, before: "The economic crisis was", after: "by a severe drought that destroyed half of the national harvest.", answers: ["compounded"] },
+            { id: 7, before: "Shifting towards", after: "farming practices is essential if we want to feed future generations without destroying the planet.", answers: ["sustainable"] }
+        ];
+
+        const task1_3Data = [
+            { id: 1, before: "The", root: "abandon", after: "of traditional crop rotation has accelerated soil degradation worldwide.", answers: ["abandonment"] },
+            { id: 2, before: "Chemical", root: "fertilise", after: "can boost short-term plant growth, but they often pollute local water supplies.", answers: ["fertilisers", "fertilizers"] },
+            { id: 3, before: "Without strong political will, confronting", root: "vest", after: "interests in the energy sector is nearly impossible.", answers: ["vested"] },
+            { id: 4, before: "The", root: "remove", after: "of agricultural subsidies forced local farmers to become more efficient and competitive.", answers: ["removal"] },
+            { id: 5, before: "In", root: "develop", after: "nations, a lack of safety training leads to thousands of cases of pesticide poisoning annually.", answers: ["developing"] },
+            { id: 6, before: "Overgrazing and deforestation are the primary causes of severe soil", root: "erode", after: ".", answers: ["erosion"] }
+        ];
+
+        const task2_1Data = [
+            {
+                id: 1,
+                original: "Cutting harmful subsidies brings a <strong>double benefit</strong>: it saves taxpayers' money and protects nature.",
+                prefix: "Scrapping harmful subsidies offers a",
+                suffix: ": it saves taxpayers' money and protects nature.",
+                answers: ["two-fold benefit", "two-fold bonus", "twofold benefit", "twofold bonus"],
+                model: "two-fold benefit (or two-fold bonus)"
+            },
+            {
+                id: 2,
+                original: "More wild forests are being <strong>converted into farmland</strong> to meet the rising global demand for food.",
+                prefix: "More wild forests are being",
+                suffix: "to meet the rising global demand for food.",
+                answers: ["brought under the plough", "brought under the plow"],
+                model: "brought under the plough"
+            },
+            {
+                id: 3,
+                original: "Using excessive chemicals will only <strong>make the problem of water pollution worse</strong>.",
+                prefix: "Using excessive chemicals will only",
+                suffix: ".",
+                answers: ["aggravate water pollution", "exacerbate water pollution", "aggravate the problem of water pollution", "exacerbate the problem of water pollution"],
+                model: "aggravate / exacerbate water pollution"
+            },
+            {
+                id: 4,
+                original: "More <strong>progressive</strong> governments are paying farmers to protect biodiversity rather than overproduce food.",
+                prefix: "More",
+                suffix: "governments are paying farmers to protect biodiversity rather than overproduce food.",
+                answers: ["enlightened"],
+                model: "enlightened"
+            },
+            {
+                id: 5,
+                original: "Scientists are developing biofuels made from <strong>leftover plant materials after harvest</strong>.",
+                prefix: "Scientists are developing biofuels made from",
+                suffix: ".",
+                answers: ["crop residues"],
+                model: "crop residues"
+            }
+        ];
+
+        const task2_2Data = [
+            { id: 1, start: "Politicians often lack the courage to confront...", answer: "D" },
+            { id: 2, start: "Putting farmers on a chemical treadmill means...", answer: "E" },
+            { id: 3, start: "A reduction in rich-country subsidies might put pressure on developing nations...", answer: "C" },
+            { id: 4, start: "Leaving agricultural land fallow is an effective way...", answer: "A" },
+            { id: 5, start: "Biomass fuels are rarely competitive with fossil fuels...", answer: "B" }
+        ];
+
+        const task2_3Data = [
+            {
+                id: 1,
+                before: "The government decided to",
+                wrong: "subsidise",
+                after: "the outdated tax law because it was harming small businesses.",
+                hint: "Hint: cancel / abolish",
+                answers: ["scrap"]
+            },
+            {
+                id: 2,
+                before: "In many countries, the",
+                wrong: "incentive",
+                after: "of pesticides has doubled over the last twenty years, polluting rivers.",
+                hint: "Hint: use / application",
+                answers: ["application", "use"]
+            },
+            {
+                id: 3,
+                before: "The soil has lost so many nutrients that its",
+                wrong: "deforestation",
+                after: "has dropped by 30%.",
+                hint: "Hint: productivity / yield",
+                answers: ["productivity", "yield"]
+            },
+            {
+                id: 4,
+                before: "While ethanol absorbs carbon dioxide as crops grow, it still contributes to the",
+                wrong: "treadmill",
+                after: "effect when burned.",
+                hint: "Hint: greenhouse",
+                answers: ["greenhouse"]
+            },
+            {
+                id: 5,
+                before: "Farms in New Zealand began to",
+                wrong: "contaminate",
+                after: "their crops after state financial support ended.",
+                hint: "Hint: vary / diversify",
+                answers: ["diversify"]
+            }
+        ];
+
+        const speakingData = [
+            {
+                id: 1,
+                topic: "Government Responsibility",
+                question: "Should governments subsidise local farmers to keep food prices low, even if intensive farming damages the environment?",
+                vocab: ["subsidise", "inescapable", "two-fold", "sustainable", "vested interest"],
+                sample: "In my view, governments should shift away from unconditionally subsidising intensive agriculture. While keeping food affordable is an inescapable priority, unconditional financial support often encourages overuse of chemicals and protects powerful vested interests. Instead, state funds should offer a two-fold benefit by rewarding farmers who adopt sustainable practices, which ensures long-term food security without destroying ecosystems."
+            },
+            {
+                id: 2,
+                topic: "Environmental Trade-offs",
+                question: "Why do some countries continue to rely on chemical fertilisers and monoculture despite knowing their long-term risks?",
+                vocab: ["yield", "short-term", "exacerbate", "diminish", "incentive"],
+                sample: "The primary reason is immediate economic pressure to maximise crop yields and keep food prices competitive. Farmers often have very little financial incentive to transition to eco-friendly methods because organic farming can initially diminish productivity. Unfortunately, focusing exclusively on short-term profits only exacerbates soil degradation, trapping farmers in a cycle where they need even more chemicals each year."
+            },
+            {
+                id: 3,
+                topic: "Future of Agriculture",
+                question: "How can developing nations increase their food production without destroying natural habitats?",
+                vocab: ["brought under the plough", "enlightened", "diversify", "soil erosion", "exploitation"],
+                sample: "Rather than allowing more forests and wetlands to be brought under the plough, developing nations can focus on modernising existing farmland. With enlightened agricultural policies and international technical support, farmers can diversify their crops and use natural techniques to prevent soil erosion. This approach boosts productivity while avoiding the reckless exploitation of fragile natural habitats."
+            }
+        ];
+
+        const writingTargetWords = [
+            { base: "subsidise", regex: /\bsubsidis(e|es|ed|ing)|subsidiz(e|es|ed|ing)|subsid(y|ies)\b/i },
+            { base: "exploitation", regex: /\bexploit(s|ed|ing|ation)?\b/i },
+            { base: "yield", regex: /\byield(s|ed|ing)?\b/i },
+            { base: "exacerbate", regex: /\bexacerbat(e|es|ed|ing)\b/i },
+            { base: "fallow", regex: /\bfallow\b/i },
+            { base: "contaminate", regex: /\bcontaminat(e|es|ed|ing|ion)\b/i },
+            { base: "scrap", regex: /\bscrap(s|ped|ping)?\b/i },
+            { base: "sustainable", regex: /\bsustainab(le|ility|ly)\b/i }
+        ];
+
+        // Score state tracking
+        const scores = {
+            t1_1: 0,
+            t1_2: 0,
+            t1_3: 0,
+            t2_1: 0,
+            t2_2: 0,
+            t2_3: 0
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVocabCards(vocabularyData);
+            renderVocabTable(vocabularyData);
+            renderTask1_1();
+            renderTask1_2();
+            renderTask1_3();
+            renderTask2_1();
+            renderTask2_2();
+            renderTask2_3();
+            renderSpeakingSection();
+            renderWritingVocabBadges();
+            lucide.createIcons();
+        });
+
+        // ==================== NAVIGATION TABS ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600');
+        }
+
+        // ==================== SCORE MANAGEMENT ====================
+        function updateGlobalScore() {
+            const stage1Total = scores.t1_1 + scores.t1_2 + scores.t1_3;
+            const stage2Total = scores.t2_1 + scores.t2_2 + scores.t2_3;
+            const totalScore = stage1Total + stage2Total;
+            const maxScore = 36; // 8 + 7 + 6 + 5 + 5 + 5
+            const pct = Math.round((totalScore / maxScore) * 100);
+
+            document.getElementById('global-score-text').textContent = `${totalScore} / ${maxScore} pts (${pct}%)`;
+            document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('badge-stage1').textContent = `${stage1Total}/21`;
+            document.getElementById('badge-stage2').textContent = `${stage2Total}/15`;
+        }
+
+        function resetAllProgress() {
+            resetTask1_1();
+            resetTask1_2();
+            resetTask1_3();
+            resetTask2_1();
+            resetTask2_2();
+            resetTask2_3();
+            clearWriting();
+            resetSpeakingTimer();
+        }
+
+        // ==================== TAB 1: VOCABULARY ====================
+        function renderVocabCards(data) {
+            const container = document.getElementById('vocab-cards-container');
+            if (data.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">No matching vocabulary terms found.</div>`;
+                return;
+            }
+            container.innerHTML = data.map((item, idx) => `
+                <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-52 cursor-pointer group">
+                    <div class="card-inner relative w-full h-full transform-style-3d">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 bg-white border border-slate-200 group-hover:border-emerald-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">Term #${idx + 1}</span>
+                                <span class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Flip</span>
+                            </div>
+                            <div class="my-auto text-center px-2">
+                                <h3 class="font-display text-lg font-bold text-slate-900 leading-snug">${item.word}</h3>
+                            </div>
+                            <div class="text-center text-xs text-slate-400">Click to see meaning & IELTS synonyms</div>
+                        </div>
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Contextual Meaning</span>
+                                <p class="text-sm text-slate-100 mt-1 leading-snug">${item.meaning}</p>
+                            </div>
+                            <div class="pt-3 border-t border-white/15">
+                                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">IELTS Synonyms</span>
+                                <p class="text-sm font-semibold text-white mt-0.5">${item.synonyms}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderVocabTable(data) {
+            const tbody = document.getElementById('vocab-table-body');
+            tbody.innerHTML = data.map((item, idx) => `
+                <tr class="hover:bg-emerald-50/40 transition-colors">
+                    <td class="py-3.5 px-5 text-slate-400 font-mono text-xs">${idx + 1}</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">${item.word}</td>
+                    <td class="py-3.5 px-5 text-slate-600">${item.meaning}</td>
+                    <td class="py-3.5 px-5">
+                        <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg text-xs font-semibold">
+                            ${item.synonyms}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterVocab() {
+            const query = document.getElementById('vocab-search').value.toLowerCase().trim();
+            const filtered = vocabularyData.filter(item =>
+                item.word.toLowerCase().includes(query) ||
+                item.meaning.toLowerCase().includes(query) ||
+                item.synonyms.toLowerCase().includes(query)
+            );
+            renderVocabCards(filtered);
+            renderVocabTable(filtered);
+        }
+
+        function setVocabView(view) {
+            const cardsContainer = document.getElementById('vocab-cards-container');
+            const tableContainer = document.getElementById('vocab-table-container');
+            const btnCards = document.getElementById('btn-view-cards');
+            const btnTable = document.getElementById('btn-view-table');
+
+            if (view === 'cards') {
+                cardsContainer.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                btnCards.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-800 shadow-sm flex items-center gap-1.5 transition";
+                btnTable.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition";
+            } else {
+                cardsContainer.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+                btnTable.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-800 shadow-sm flex items-center gap-1.5 transition";
+                btnCards.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition";
+            }
+        }
+
+        // ==================== STAGE 1: TASK 1.1 ====================
+        function renderTask1_1() {
+            const container = document.getElementById('task-1-1-list');
+            const options = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+            container.innerHTML = task1_1Data.map(item => `
+                <div id="row-1-1-${item.id}" class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 transition-colors">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">${item.id}</span>
+                        <div>
+                            <span class="font-bold text-slate-900">${item.word}</span>
+                            <span class="text-xs text-slate-400 ml-1.5">(${item.section})</span>
+                        </div>
+                    </div>
+                    <select id="select-1-1-${item.id}" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="">Select...</option>
+                        ${options.map(opt => `<option value="${opt}">Option ${opt}</option>`).join('')}
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function checkTask1_1() {
+            let correct = 0;
+            task1_1Data.forEach(item => {
+                const select = document.getElementById(`select-1-1-${item.id}`);
+                const row = document.getElementById(`row-1-1-${item.id}`);
+                row.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+                if (select.value === item.answer) {
+                    correct++;
+                    row.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    row.classList.add('border-rose-400', 'bg-rose-50');
+                }
+            });
+            scores.t1_1 = correct;
+            document.getElementById('score-1-1').textContent = `${correct} / 8`;
+            updateGlobalScore();
+        }
+
+        function showAnswers1_1() {
+            task1_1Data.forEach(item => {
+                const select = document.getElementById(`select-1-1-${item.id}`);
+                select.value = item.answer;
+            });
+            checkTask1_1();
+        }
+
+        function resetTask1_1() {
+            task1_1Data.forEach(item => {
+                const select = document.getElementById(`select-1-1-${item.id}`);
+                const row = document.getElementById(`row-1-1-${item.id}`);
+                select.value = "";
+                row.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+            });
+            scores.t1_1 = 0;
+            document.getElementById('score-1-1').textContent = `0 / 8`;
+            updateGlobalScore();
+        }
+
+        // ==================== STAGE 1: TASK 1.2 ====================
+        function renderTask1_2() {
+            const container = document.getElementById('task-1-2-list');
+            container.innerHTML = task1_2Data.map(item => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 text-sm sm:text-base leading-relaxed">
+                    <span class="font-bold text-emerald-700 mr-1.5">${item.id}.</span>
+                    <span>${item.before}</span>
+                    <input type="text" id="input-1-2-${item.id}" autocomplete="off" placeholder="type word..." class="mx-1.5 px-3 py-1 w-40 border-b-2 border-slate-400 bg-white rounded-t-md font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition-colors">
+                    <span>${item.after}</span>
+                    <span id="fb-1-2-${item.id}" class="ml-2 text-xs font-bold"></span>
+                </div>
+            `).join('');
+        }
+
+        function checkTask1_2() {
+            let correct = 0;
+            task1_2Data.forEach(item => {
+                const input = document.getElementById(`input-1-2-${item.id}`);
+                const fb = document.getElementById(`fb-1-2-${item.id}`);
+                const val = input.value.trim().toLowerCase();
+                input.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+
+                if (item.answers.includes(val)) {
+                    correct++;
+                    input.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+                    fb.innerHTML = `<span class="text-emerald-600">✓ Correct</span>`;
+                } else {
+                    input.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                    fb.innerHTML = `<span class="text-rose-600">✗ Check spelling/form</span>`;
+                }
+            });
+            scores.t1_2 = correct;
+            document.getElementById('score-1-2').textContent = `${correct} / 7`;
+            updateGlobalScore();
+        }
+
+        function showAnswers1_2() {
+            task1_2Data.forEach(item => {
+                document.getElementById(`input-1-2-${item.id}`).value = item.answers[0];
+            });
+            checkTask1_2();
+        }
+
+        function resetTask1_2() {
+            task1_2Data.forEach(item => {
+                const input = document.getElementById(`input-1-2-${item.id}`);
+                input.value = "";
+                input.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+                document.getElementById(`fb-1-2-${item.id}`).innerHTML = "";
+            });
+            scores.t1_2 = 0;
+            document.getElementById('score-1-2').textContent = `0 / 7`;
+            updateGlobalScore();
+        }
+
+        // ==================== STAGE 1: TASK 1.3 ====================
+        function renderTask1_3() {
+            const container = document.getElementById('task-1-3-list');
+            container.innerHTML = task1_3Data.map(item => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 text-sm sm:text-base leading-relaxed">
+                    <span class="font-bold text-emerald-700 mr-1.5">${item.id}.</span>
+                    <span>${item.before}</span>
+                    <span class="inline-flex items-center mx-1.5">
+                        <input type="text" id="input-1-3-${item.id}" autocomplete="off" placeholder="..." class="px-3 py-1 w-40 border-b-2 border-slate-400 bg-white rounded-t-md font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition-colors">
+                        <span class="ml-1.5 text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-700 px-2 py-0.5 rounded">(${item.root})</span>
+                    </span>
+                    <span>${item.after}</span>
+                    <span id="fb-1-3-${item.id}" class="ml-2 text-xs font-bold"></span>
+                </div>
+            `).join('');
+        }
+
+        function checkTask1_3() {
+            let correct = 0;
+            task1_3Data.forEach(item => {
+                const input = document.getElementById(`input-1-3-${item.id}`);
+                const fb = document.getElementById(`fb-1-3-${item.id}`);
+                const val = input.value.trim().toLowerCase();
+                input.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+
+                if (item.answers.includes(val)) {
+                    correct++;
+                    input.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+                    fb.innerHTML = `<span class="text-emerald-600">✓ Correct</span>`;
+                } else {
+                    input.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                    fb.innerHTML = `<span class="text-rose-600">✗ Try again</span>`;
+                }
+            });
+            scores.t1_3 = correct;
+            document.getElementById('score-1-3').textContent = `${correct} / 6`;
+            updateGlobalScore();
+        }
+
+        function showAnswers1_3() {
+            task1_3Data.forEach(item => {
+                document.getElementById(`input-1-3-${item.id}`).value = item.answers[0];
+            });
+            checkTask1_3();
+        }
+
+        function resetTask1_3() {
+            task1_3Data.forEach(item => {
+                const input = document.getElementById(`input-1-3-${item.id}`);
+                input.value = "";
+                input.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+                document.getElementById(`fb-1-3-${item.id}`).innerHTML = "";
+            });
+            scores.t1_3 = 0;
+            document.getElementById('score-1-3').textContent = `0 / 6`;
+            updateGlobalScore();
+        }
+
+        // ==================== STAGE 2: TASK 2.1 ====================
+        function renderTask2_1() {
+            const container = document.getElementById('task-2-1-list');
+            container.innerHTML = task2_1Data.map(item => `
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
+                    <div class="text-sm text-slate-600">
+                        <span class="font-bold text-slate-800 mr-1">${item.id}.</span> ${item.original}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-medium text-slate-900 pl-4 border-l-2 border-emerald-500">
+                        <span class="text-emerald-700 font-bold">→</span>
+                        <span>${item.prefix}</span>
+                        <input type="text" id="input-2-1-${item.id}" autocomplete="off" placeholder="academic paraphrase..." class="px-3 py-1 w-64 sm:w-72 border-b-2 border-slate-400 bg-white rounded-t-md font-semibold text-slate-900 focus:outline-none focus:border-emerald-600">
+                        <span>${item.suffix}</span>
+                    </div>
+                    <div id="fb-2-1-${item.id}" class="pl-4 text-xs font-semibold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkTask2_1() {
+            let correct = 0;
+            task2_1Data.forEach(item => {
+                const input = document.getElementById(`input-2-1-${item.id}`);
+                const fb = document.getElementById(`fb-2-1-${item.id}`);
+                const val = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+                input.classList.remove('border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                fb.classList.remove('hidden');
+
+                if (item.answers.includes(val)) {
+                    correct++;
+                    input.classList.add('border-emerald-600', 'bg-emerald-50');
+                    fb.innerHTML = `<span class="text-emerald-700">✓ Excellent academic paraphrase!</span>`;
+                } else {
+                    input.classList.add('border-rose-500', 'bg-rose-50');
+                    fb.innerHTML = `<span class="text-rose-600">✗ Model answer: <strong>${item.model}</strong></span>`;
+                }
+            });
+            scores.t2_1 = correct;
+            document.getElementById('score-2-1').textContent = `${correct} / 5`;
+            updateGlobalScore();
+        }
+
+        function showAnswers2_1() {
+            task2_1Data.forEach(item => {
+                document.getElementById(`input-2-1-${item.id}`).value = item.answers[0];
+            });
+            checkTask2_1();
+        }
+
+        function resetTask2_1() {
+            task2_1Data.forEach(item => {
+                const input = document.getElementById(`input-2-1-${item.id}`);
+                const fb = document.getElementById(`fb-2-1-${item.id}`);
+                input.value = "";
+                input.classList.remove('border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                fb.classList.add('hidden');
+            });
+            scores.t2_1 = 0;
+            document.getElementById('score-2-1').textContent = `0 / 5`;
+            updateGlobalScore();
+        }
+
+        // ==================== STAGE 2: TASK 2.2 ====================
+        function renderTask2_2() {
+            const container = document.getElementById('task-2-2-list');
+            const options = ['A', 'B', 'C', 'D', 'E'];
+            container.innerHTML = task2_2Data.map(item => `
+                <div id="row-2-2-${item.id}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-white transition-colors">
+                    <div class="text-sm sm:text-base font-medium text-slate-800">
+                        <span class="font-bold text-teal-700 mr-2">${item.id}.</span>${item.start}
+                    </div>
+                    <select id="select-2-2-${item.id}" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0">
+                        <option value="">Choose ending...</option>
+                        ${options.map(opt => `<option value="${opt}">Ending ${opt}</option>`).join('')}
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function checkTask2_2() {
+            let correct = 0;
+            task2_2Data.forEach(item => {
+                const select = document.getElementById(`select-2-2-${item.id}`);
+                const row = document.getElementById(`row-2-2-${item.id}`);
+                row.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+
+                if (select.value === item.answer) {
+                    correct++;
+                    row.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    row.classList.add('border-rose-400', 'bg-rose-50');
+                }
+            });
+            scores.t2_2 = correct;
+            document.getElementById('score-2-2').textContent = `${correct} / 5`;
+            updateGlobalScore();
+        }
+
+        function showAnswers2_2() {
+            task2_2Data.forEach(item => {
+                document.getElementById(`select-2-2-${item.id}`).value = item.answer;
+            });
+            checkTask2_2();
+        }
+
+        function resetTask2_2() {
+            task2_2Data.forEach(item => {
+                const select = document.getElementById(`select-2-2-${item.id}`);
+                const row = document.getElementById(`row-2-2-${item.id}`);
+                select.value = "";
+                row.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+            });
+            scores.t2_2 = 0;
+            document.getElementById('score-2-2').textContent = `0 / 5`;
+            updateGlobalScore();
+        }
+
+        // ==================== STAGE 2: TASK 2.3 ====================
+        function renderTask2_3() {
+            const container = document.getElementById('task-2-3-list');
+            container.innerHTML = task2_3Data.map(item => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
+                    <div class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <span class="font-bold text-teal-700 mr-1.5">${item.id}.</span>
+                        <span>${item.before}</span>
+                        <span class="px-2 py-0.5 mx-1 bg-rose-100 text-rose-800 font-bold rounded line-through decoration-rose-500">${item.wrong}</span>
+                        <span>${item.after}</span>
+                        <span class="text-xs font-medium text-slate-500 ml-1.5">(${item.hint})</span>
+                    </div>
+                    <div class="flex items-center gap-2 pl-5">
+                        <span class="text-xs font-bold uppercase text-slate-500">Correction:</span>
+                        <input type="text" id="input-2-3-${item.id}" autocomplete="off" placeholder="correct word..." class="px-3 py-1 w-44 border border-slate-300 bg-white rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <span id="fb-2-3-${item.id}" class="text-xs font-bold"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkTask2_3() {
+            let correct = 0;
+            task2_3Data.forEach(item => {
+                const input = document.getElementById(`input-2-3-${item.id}`);
+                const fb = document.getElementById(`fb-2-3-${item.id}`);
+                const val = input.value.trim().toLowerCase();
+                input.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+
+                if (item.answers.includes(val)) {
+                    correct++;
+                    input.classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.innerHTML = `<span class="text-emerald-600">✓ Correct</span>`;
+                } else {
+                    input.classList.add('border-rose-500', 'bg-rose-50');
+                    fb.innerHTML = `<span class="text-rose-600">✗ Try again</span>`;
+                }
+            });
+            scores.t2_3 = correct;
+            document.getElementById('score-2-3').textContent = `${correct} / 5`;
+            updateGlobalScore();
+        }
+
+        function showAnswers2_3() {
+            task2_3Data.forEach(item => {
+                document.getElementById(`input-2-3-${item.id}`).value = item.answers[0];
+            });
+            checkTask2_3();
+        }
+
+        function resetTask2_3() {
+            task2_3Data.forEach(item => {
+                const input = document.getElementById(`input-2-3-${item.id}`);
+                input.value = "";
+                input.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                document.getElementById(`fb-2-3-${item.id}`).innerHTML = "";
+            });
+            scores.t2_3 = 0;
+            document.getElementById('score-2-3').textContent = `0 / 5`;
+            updateGlobalScore();
+        }
+
+        // ==================== STAGE 3: SPEAKING PART 3 ====================
+        let timerSeconds = 60;
+        let timerInterval = null;
+
+        function toggleSpeakingTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+            } else {
+                btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+                        lucide.createIcons();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetSpeakingTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerSeconds = 60;
+            updateTimerDisplay();
+            const btn = document.getElementById('btn-timer-toggle');
+            if (btn) {
+                btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            const el = document.getElementById('speaking-timer-display');
+            el.textContent = `${mins}:${secs}`;
+            if (timerSeconds <= 10) {
+                el.classList.remove('text-emerald-400');
+                el.classList.add('text-rose-400');
+            } else {
+                el.classList.add('text-emerald-400');
+                el.classList.remove('text-rose-400');
+            }
+        }
+
+        function renderSpeakingSection() {
+            const container = document.getElementById('speaking-questions-list');
+            container.innerHTML = speakingData.map(item => `
+                <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">
+                            Question ${item.id}: ${item.topic}
+                        </span>
+                    </div>
+                    <p class="text-base font-bold text-slate-900 leading-snug">${item.question}</p>
+                    
+                    <!-- Clickable/Trackable Vocab Chips -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-500">Suggested vocab:</span>
+                        ${item.vocab.map((word, wIdx) => `
+                            <button type="button" onclick="insertSpeakingWord(${item.id}, '${word}')" id="sp-chip-${item.id}-${wIdx}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-emerald-500 transition-colors">
+                                ${word}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Optional Notes / Draft Box -->
+                    <textarea id="sp-input-${item.id}" oninput="checkSpeakingVocab(${item.id})" rows="3" placeholder="Draft your speaking notes or full response here (target words highlight automatically)..." class="w-full p-3 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+
+                    <div class="flex justify-end">
+                        <button type="button" onclick="document.getElementById('sp-sample-${item.id}').classList.toggle('hidden')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                            <i data-lucide="message-square-quote" class="w-3.5 h-3.5"></i> Show/Hide Sample Band 8+ Answer
+                        </button>
+                    </div>
+
+                    <div id="sp-sample-${item.id}" class="hidden p-4 bg-white border border-indigo-100 rounded-xl text-sm text-slate-700 leading-relaxed">
+                        <span class="text-xs font-bold uppercase text-indigo-600 block mb-1">Sample Response:</span>
+                        ${item.sample}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function insertSpeakingWord(qId, word) {
+            const textarea = document.getElementById(`sp-input-${qId}`);
+            const current = textarea.value;
+            textarea.value = current + (current.length > 0 && !current.endsWith(' ') ? ' ' : '') + word + ' ';
+            textarea.focus();
+            checkSpeakingVocab(qId);
+        }
+
+        function checkSpeakingVocab(qId) {
+            const item = speakingData.find(q => q.id === qId);
+            const text = document.getElementById(`sp-input-${qId}`).value.toLowerCase();
+            item.vocab.forEach((word, idx) => {
+                const chip = document.getElementById(`sp-chip-${qId}-${idx}`);
+                const stem = word.slice(0, Math.max(4, word.length - 2));
+                if (text.includes(stem)) {
+                    chip.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 border border-emerald-600 text-white shadow-sm transition-colors";
+                } else {
+                    chip.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-emerald-500 transition-colors";
+                }
+            });
+        }
+
+        // ==================== STAGE 3: WRITING TASK 2 ====================
+        function renderWritingVocabBadges() {
+            const container = document.getElementById('writing-vocab-badges');
+            container.innerHTML = writingTargetWords.map((item, idx) => `
+                <span id="wr-badge-${idx}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white border border-emerald-200 text-slate-700 transition-all">
+                    ${item.base}
+                </span>
+            `).join('');
+        }
+
+        function analyzeWriting() {
+            const text = document.getElementById('writing-textarea').value;
+            // Count words
+            const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+            const wordCount = words.length;
+
+            const counterEl = document.getElementById('writing-word-counter');
+            counterEl.textContent = `${wordCount} ${wordCount === 1 ? 'word' : 'words'}`;
+
+            // Style counter based on 110-140 target
+            counterEl.classList.remove('bg-slate-200', 'text-slate-700', 'bg-amber-100', 'text-amber-800', 'bg-emerald-600', 'text-white', 'bg-rose-100', 'text-rose-800');
+            if (wordCount === 0) {
+                counterEl.classList.add('bg-slate-200', 'text-slate-700');
+            } else if (wordCount < 110) {
+                counterEl.classList.add('bg-amber-100', 'text-amber-800');
+            } else if (wordCount <= 140) {
+                counterEl.classList.add('bg-emerald-600', 'text-white');
+            } else {
+                counterEl.classList.add('bg-rose-100', 'text-rose-800');
+            }
+
+            // Check target vocabulary
+            let usedCount = 0;
+            writingTargetWords.forEach((item, idx) => {
+                const badge = document.getElementById(`wr-badge-${idx}`);
+                if (item.regex.test(text)) {
+                    usedCount++;
+                    badge.className = "px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 border border-emerald-600 text-white shadow-sm transition-all";
+                } else {
+                    badge.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white border border-emerald-200 text-slate-700 transition-all";
+                }
+            });
+
+            document.getElementById('writing-vocab-count').textContent = `${usedCount} / 8 used`;
+
+            // Update status banner
+            const banner = document.getElementById('writing-feedback-banner');
+            if (wordCount >= 110 && wordCount <= 140 && usedCount >= 5) {
+                banner.innerHTML = `<span class="text-emerald-700 font-bold flex items-center gap-1"><i data-lucide="award" class="w-4 h-4"></i> Great job! Ideal word count (${wordCount} words) and strong lexical resource (${usedCount} target words).</span>`;
+                lucide.createIcons();
+            } else if (wordCount > 140) {
+                banner.innerHTML = `<span class="text-rose-600 font-semibold">Slightly over the 140-word limit (${wordCount} words). Try making your sentences more concise.</span>`;
+            } else {
+                banner.innerHTML = `<span class="text-slate-500">Aim for <strong>110–140 words</strong> (${Math.max(0, 110 - wordCount)} more needed) and <strong>5+ target words</strong>.</span>`;
+            }
+        }
+
+        function toggleSampleEssay() {
+            document.getElementById('sample-essay-box').classList.toggle('hidden');
+        }
+
+        function clearWriting() {
+            document.getElementById('writing-textarea').value = "";
+            analyzeWriting();
+        }
+    </script>
+</body>
+</html>
